@@ -1,13 +1,18 @@
+DOCKER_PLATFORM:
+- linux/amd64
 archspec_build:
+- cannonlake
 - cascadelake
 - icelake
-- ^(cascadelake|icelake|sapphirerapids|skylake_avx512|x86_64_v4|zen4|zen5)$
+- ^(cannonlake|cascadelake|icelake|sapphirerapids|skylake_avx512|x86_64_v4|zen4|zen5|zen6)$
 - sapphirerapids
 - skylake_avx512
 - x86_64_v4
 - zen4
 - zen5
+- zen6
 build_tag:
+- cannonlake
 - cascadelake
 - icelake
 - level4
@@ -16,13 +21,16 @@ build_tag:
 - x86_64_v4
 - zen4
 - zen5
+- zen6
 channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
 docker_image:
-- quay.io/condaforge/linux-anvil-x86_64:alma9
+- quay.io/condaforge/linux-anvil-x86_64:alma10
 family:
+- x86_64
+- x86_64
 - x86_64
 - x86_64
 - x86_64
@@ -34,7 +42,9 @@ family:
 legacy:
 - '1'
 - '1'
+- '1'
 - '0'
+- '1'
 - '1'
 - '1'
 - '1'
@@ -49,15 +59,14 @@ level:
 - '4'
 - '4'
 - '4'
+- '4'
+- '4'
 pin_run_as_build:
   python:
     min_pin: x.x
     max_pin: x.x
 python:
-- 3.10.* *_cpython
 - 3.11.* *_cpython
-- 3.12.* *_cpython
-- 3.13.* *_cp313
 zip_keys:
 - - build_tag
   - legacy
